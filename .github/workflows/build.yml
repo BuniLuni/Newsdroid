@@ -16,7 +16,14 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      # The action's default package list includes the legacy "tools" package,
+      # which no longer exists in Google's repo and makes sdkmanager exit 1.
       - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Install SDK platform and build-tools
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
 
       # No wrapper jar in the repo, so install Gradle directly
       - uses: gradle/actions/setup-gradle@v4
