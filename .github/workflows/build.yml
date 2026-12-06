@@ -11,6 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Extract project
+        run: unzip -q NewsDroid.zip
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -18,15 +21,15 @@ jobs:
 
       - uses: android-actions/setup-android@v3
 
-      # No wrapper jar in the repo, so install Gradle directly
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.7
 
       - name: Build debug APK
+        working-directory: NewsDroid
         run: gradle assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
           name: NewsDroid-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: NewsDroid/app/build/outputs/apk/debug/app-debug.apk
